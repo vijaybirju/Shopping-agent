@@ -18,7 +18,7 @@ load_dotenv()
 DB_PATH = os.path.join(os.path.dirname(__file__),  "store.db")
 
 
-llm = ChatGoogleGenerativeAI("gemini-2.0-flash-lite")
+llm = ChatGoogleGenerativeAI(model="gemini-2.0-flash-lite")
 
 
 
@@ -39,8 +39,8 @@ def search_products(query:str, max_price: Optional[float] = None,  is_organic: O
     params: list = []
 
     if query:
-        sql += 'AND (name LIKE ? OR description LIKE ? OR  category LIKE  ?)'
-        like = f"{query}"
+        sql += ' AND (name LIKE ? OR description LIKE ? OR  category LIKE  ?)'
+        like = f"%{query}%"
         params.extend([like, like, like])
 
 
@@ -49,7 +49,7 @@ def search_products(query:str, max_price: Optional[float] = None,  is_organic: O
         params.append(max_price)
 
     if is_organic is not None:
-        sql += "AND is_organic = ?"
+        sql += " AND is_organic = ?"
         params.append(1 if is_organic else 0)
 
 
@@ -70,9 +70,8 @@ def search_products(query:str, max_price: Optional[float] = None,  is_organic: O
     ]
     
 
-    return json.dumps[products]
+    return json.dumps(products)
 
 
 if __name__ == "__main__":
-    print(search_products())
-
+    print(search_products.invoke({"query": "Soy Milk"}))
