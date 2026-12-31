@@ -73,5 +73,20 @@ def search_products(query:str, max_price: Optional[float] = None,  is_organic: O
     return json.dumps(products)
 
 
+@tool
+def get_ratings(product_id:int) -> str:
+
+    """
+    Get the average customer rating and total review count for a product by its ID.
+    Returns a JSON object with: product_id, average_rating, review_count.
+    """
+
+    result = get_product_ratings(product_id)
+    return json.dumps(result)
+
+
+
+
+
 if __name__ == "__main__":
     print(search_products.invoke({"query": "Soy Milk"}))
